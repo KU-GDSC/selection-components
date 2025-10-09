@@ -16,7 +16,7 @@ if __name__ == '__main__':
     requiredNamed.add_argument("-i", dest="vcf_file", metavar="input.vcf",
                                help="path to the the input VCF file", required=True)
     requiredNamed.add_argument("-s", dest="sample_key", metavar="Sample.key.txt",
-                               help="path to the the input VCF file", required=True)
+                               help="path to sample metadata file", required=True)
     optionalNamed = parser.add_argument_group("optional named arguments")
     optionalNamed.add_argument("-o", dest="out_prefix", metavar="chr2L",
                                help="prefix for the three output files, if "
