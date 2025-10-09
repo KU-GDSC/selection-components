@@ -9,10 +9,12 @@ from scipy.stats import chi2
 chrom = sys.argv[1] # chr2L
 invcf="BCF."+chrom+".vcf"
 
-if chrom=="chrX":
-    MPoolDepth = [430,882] # for X chrom
-else:
-    MPoolDepth = [865,1698]
+MPoolDepth = [int(sys.argv[2]),int(sys.argv[3])]
+
+# if chrom=="chrX":
+#    MPoolDepth = [430,882] # for X chrom
+# else:
+#    MPoolDepth = [865,1698]
 
 zy=0.00001 # edge for bounds
 GError=0.001
@@ -267,7 +269,7 @@ for line_idx, line in enumerate(inx):
         SE = sqrt( (nv["12"] + 1.0/float(m1) + 1.0/float(m2))/4.0 )
         data["Female"]=[zbar,SE]
 
-        # male pool v female pool
+        # male pools v female pool
         px=(p_m_raw+p_mat_raw)/2.0
         z1=2.0*asin(sqrt(px))
         null =calc_v0p( z1 )

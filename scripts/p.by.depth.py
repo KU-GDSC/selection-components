@@ -7,10 +7,6 @@
 
 import sys
 from math import exp,log,sin,asin,sqrt
-
-
-
-
 chrom = sys.argv[1] # chr2L
 MinMax_MQ = [int(sys.argv[2]),60] # 20
 MPoolDepth = [int(sys.argv[3]),int(sys.argv[4])] # [430,882]

@@ -14,10 +14,7 @@ infile = "BCF."+chrom+".vcf"
 out2=open(chrom+".nullfem.txt","w")
 out1=open(chrom+".pairdzfem.byfreq.txt","w")
 
-if chrom == "chrX":
-        MPoolDepth = [430,882]
-else:
-         MPoolDepth = [865,1698]
+MPoolDepth = [int(sys.argv[2]),int(sys.argv[3])]
 
 min2 = 100 # lowest count to include a sample in null variance estimation
 minMAF = 0.05
@@ -49,7 +46,6 @@ for line_idx, line in enumerate(in1):
             data[cols[1]]=[] # "1"
         except KeyError:
             femlines[cols[1]]=[int(cols[2])]
-
 in1.close()
 
 stats={"12":[0,0,0]}
@@ -62,7 +58,6 @@ for line_idx, line in enumerate(src):
     if cols[0]=="#CHROM":
         pass
     elif cols[0]==chrom:
-
 # chr2L    10000016    .    C    A    999    .    DP=12589;VDB=0.714727;SGB=1128.3;RPB=0.879548;MQB=0.998021;MQSB=0.98709;BQB=0.514285;MQ0F=0.00111208;ICB=2.28618e-08;HOB=0.116428;AC=775;AN=1296;DP4=2249,421,4055,647;MQ=59    GT:PL:AD    1/1:255,51,0:0,17    1/1:235,18,0:0,6
         total_male_depth=0    
         for letter in vcflines:
@@ -80,7 +75,6 @@ for line_idx, line in enumerate(src):
             data[letter][3]=z
 
         if total_male_depth>=MPoolDepth[0] and total_male_depth<=MPoolDepth[1]: # just for snp inclusion
-
             for letter in femlines: # here letter = "1" or "2"
                 data[letter]=[0,0,0,0]
                 for j in femlines[letter]:

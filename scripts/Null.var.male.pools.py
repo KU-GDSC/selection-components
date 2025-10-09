@@ -8,10 +8,10 @@ infile = "BCF."+chrom+".vcf"
 out2=open(chrom+".nullvar.txt","w")
 out1=open(chrom+".pairdz.byfreq.txt","w")
 
-if chrom == "chrX":
-    MPoolDepth = [430,882]
-else:
-    MPoolDepth = [865,1698] 
+MPoolDepth = [int(sys.argv[2]),int(sys.argv[3])]
+
+# MPoolDepth = [430,882] for "chrX"
+# MPoolDepth = [865,1698] for autosomes
 
 min2 = 100 # lowest count to include a sample in null variance estimation
 minMAF = 0.05
