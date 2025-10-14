@@ -1,18 +1,32 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
+
+"""
+This program calculates allele frequency divergence between independent pools WITHIN the male collection.
+It estimates the "null variance": v[pair of pools] = Mean( (z1-z2)^2 ) - Mean(Read_depth_variance)
+
+and outputs the null variance estimates for each chromosome: [chromosome].nullvar.txt
+
+It also reports average divergence (z1-z2) as a function of allele frequency: [chromosome].pairdz.byfreq.txt
+
+@author: jkk
+"""
+
+
 import sys
 from math import sqrt,asin,sin
 import argparse
+
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
     requiredNamed = parser.add_argument_group("required named arguments")
-    requiredNamed.add_argument("-i", dest="vcf_file", metavar="input.vcf",
+    requiredNamed.add_argument("-i", "--in_vcf", dest="in_vcf", metavar="input.vcf",
                                help="path to the the input VCF file", required=True)
-    requiredNamed.add_argument("-c", dest="chrom", metavar="CHROM",
+    requiredNamed.add_argument("-c", "--chrom", dest="chrom", metavar="CHROM",
                                help="chromosome for calculations", required=True)
-    requiredNamed.add_argument("-m", dest="males_key", metavar="male.pools.txt",
+    requiredNamed.add_argument("-m", "--males_key", dest="males_key", metavar="male.pools.txt",
                                help="path to the male pools metadata file", required=True)
     optionalNamed = parser.add_argument_group("optional named arguments")
     optionalNamed.add_argument("--min_depth", dest="min_depth", metavar="865",
@@ -43,7 +57,7 @@ if __name__ == '__main__':
 
     MPoolDepth = [int(args.min_depth),int(args.max_depth)] # [430,882]
 
-    infile = args.vcf_file
+    infile = args.in_vcf
     out2=open(out_prefix+".nullvar.txt","w")
     out1=open(out_prefix+".pairdz.byfreq.txt","w")
 

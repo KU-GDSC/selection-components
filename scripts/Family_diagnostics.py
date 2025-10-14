@@ -1,6 +1,23 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-# v2: Include maternal genotype in classification
+
+"""
+This program analyzes all pairs of maternal genotype and offspring pools.
+Across all families, it outputs the distribution of counts (number of reads called as Reference or Alternative) as a function of the total read depth of offspring pools (output file = [chromosome].RD.distributions.txt).
+
+It also tests for "aberrant" SNPs and families.
+
+In all cases where the maternal individual is strongly called as a homozygote, it tests for "impossible" clutch genotypes. In other words, if the mom is RR, we do expect that offspring with 20 reads that all carry the alternative allele.
+
+At each SNP, we count the total number of calls where the maternal individual was strongly called as homozygote and the number of times the offspring pool was aberrant (output file = [chromosome].SNP.congruence.tests.txt). Across all SNPs, for each family, we count the total number of calls where the maternal individual was strongly called as homozygote and the number of times the offspring pool was aberrant (output file = [chromosome].family.congruence.tests.txt).
+
+The user should inspect these results to suppress misleading SNPs and/or families.
+
+v2: Include maternal genotype in classification
+
+@author: jkk
+"""
+
 
 import sys
 import argparse
@@ -13,12 +30,12 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
     requiredNamed = parser.add_argument_group("required named arguments")
-    requiredNamed.add_argument("-i", dest="vcf_file", metavar="input.vcf",
-                               help="path to the the input VCF file", required=True)
-    requiredNamed.add_argument("-s", dest="sample_key", metavar="Sample.key.txt",
+    requiredNamed.add_argument("-i", "--in_vcf", dest="in_vcf", metavar="input.vcf",
+                               help="path to the the input VCF", required=True)
+    requiredNamed.add_argument("-s", "--sample_key", dest="sample_key", metavar="Sample.key.txt",
                                help="path to sample metadata file", required=True)
     optionalNamed = parser.add_argument_group("optional named arguments")
-    optionalNamed.add_argument("-o", dest="out_prefix", metavar="chr2L",
+    optionalNamed.add_argument("-o", "--out_prefix", dest="out_prefix", metavar="chr2L",
                                help="prefix for the three output files, if "
                                "not provided this will be generated based on "
                                "the VCF file name",
@@ -32,7 +49,7 @@ if __name__ == '__main__':
     args = parser.parse_args()
 
     if args.out_prefix is None:
-        out_prefix = args.vcf_file
+        out_prefix = args.in_vcf
     else:
         out_prefix = args.out_prefix
 
@@ -73,7 +90,7 @@ if __name__ == '__main__':
                     matfams[int(cols[2])][1]=int(cols[0])
     in1.close()
 
-    inx=open(args.vcf_file, "r") # 
+    inx=open(args.in_vcf, "r") # 
     for line_idx, line in enumerate(inx):
     # chr2L    10000016    .    C    A    999    .    DP=12589;VDB=0.714727;SGB=1128.3;RPB=0.879548;MQB=0.998021;MQSB=0.98709;BQB=0.514285;MQ0F=0.00111208;ICB=2.28618e-08;HOB=0.116428;AC=775;AN=1296;DP4=2249,421,4055,647;MQ=59    GT:PL:AD    1/1:255,51,0:0,17    1/1:235,18,0:0,6
         cols = line.replace('\n', '').split('\t')

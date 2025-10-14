@@ -1,9 +1,16 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 
-# Name:       Estimate selection components
-# adults :: ignore offspring
-# v2:: Work on z-scale, treat male bulks with null var
+
+"""
+This program filters out snps with low mapping quality or too low/high read depth. For surviving SNPs, it calculates allele frequency from the AD, first for the male pool (combined) and then for females. The females are first scored as a pool and then by individual read depth.
+
+adults :: ignore offspring
+v2:: Work on z-scale, treat male bulks with null var
+
+@author: jkk
+"""
+
 
 import sys
 from math import exp,log,sin,asin,sqrt
@@ -13,11 +20,11 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
     requiredNamed = parser.add_argument_group("required named arguments")
-    requiredNamed.add_argument("-i", dest="vcf_file", metavar="input.vcf",
-                               help="path to the the input VCF file", required=True)
-    requiredNamed.add_argument("-s", dest="sample_key", metavar="Sample.key.txt",
+    requiredNamed.add_argument("-i", "--in_vcf", dest="in_vcf", metavar="input.vcf",
+                               help="path to the the input VCF", required=True)
+    requiredNamed.add_argument("-s", "--sample_key", dest="sample_key", metavar="Sample.key.txt",
                                help="path to sample metadata file", required=True)
-    requiredNamed.add_argument("-m", dest="males_key", metavar="male.pools.txt",
+    requiredNamed.add_argument("-m", "--males_key", dest="males_key", metavar="male.pools.txt",
                                help="path to the male pools metadata file", required=True)
     optionalNamed = parser.add_argument_group("optional named arguments")
     optionalNamed.add_argument("--min_mq", dest="min_mq", metavar="20",
@@ -38,7 +45,7 @@ if __name__ == '__main__':
     MPoolDepth = [int(args.min_depth),int(args.max_depth)] # [430,882]
 
 
-    invcf=args.vcf_file
+    invcf=args.in_vcf
 
     ################ MAIN
     MommyHet={}

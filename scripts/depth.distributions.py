@@ -1,9 +1,12 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 
-#-------------------------------------------------------------------------------
-# Purpose:     Readdepth per sample
-#-------------------------------------------------------------------------------
+"""
+This program calculates the total sequence depth for (a) male pools and (b) females. It outputs the frequency distribution for each separately for autosome and the X chromsome. The users makes choices for subsequent settings based on these ouputs.
+
+@author: jkk
+"""
+
 
 import sys
 import argparse
@@ -12,21 +15,21 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
     requiredNamed = parser.add_argument_group("required named arguments")
-    requiredNamed.add_argument("-i", dest="vcf_file", metavar="input.vcf",
-                               help="path to the the input VCF file", required=True)
-    requiredNamed.add_argument("-s", dest="sample_key", metavar="Sample.key.txt",
+    requiredNamed.add_argument("-i", "--in_vcf", dest="in_vcf", metavar="input.vcf",
+                               help="path to the the input VCF", required=True)
+    requiredNamed.add_argument("-s", "--sample_key", dest="sample_key", metavar="Sample.key.txt",
                                help="path to sample metadata file", required=True)
     optionalNamed = parser.add_argument_group("optional named arguments")
-    optionalNamed.add_argument("-o", dest="out_file", metavar="output.txt",
+    optionalNamed.add_argument("-o", "--out_file", dest="out_file", metavar="output.txt",
                                help="path to output file, if not provided "
                                "will be generated based on the VCF file name",
                                required=False, default=None)
     args = parser.parse_args()
 
     if args.out_file is None:
-        out_file = "depth_dist_"+args.vcf_file
+        out_file = "depth_dist_"+args.in_vcf
 
-    src  =open(args.vcf_file, "r") # 
+    src  =open(args.in_vcf, "r") # 
     out1 =open(out_file, "w") 
 
     info={}
