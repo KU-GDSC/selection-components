@@ -11,7 +11,6 @@ Created on Thu Oct  2 13:38:21 2025
 """
 
 
-import sys
 from math import sqrt,asin,sin
 import argparse
 
@@ -69,9 +68,9 @@ if __name__ == '__main__':
 
     vcflines={}
     data={}
-    in1  =open(args.males_key, "r") # 
+    in1  =open(args.males_key, "r")
     for line_idx, line in enumerate(in1):
-        cols = line.replace('\n', '').split('\t') 
+        cols = line.replace('\n', '').split('\t')
     # 694    maleA1_S656    A
         try:
             vcflines[cols[2]].append(int(cols[0]))
@@ -81,9 +80,9 @@ if __name__ == '__main__':
     in1.close()
 
     femlines={}
-    in1  =open(args.female_bulks, "r") # 
+    in1  =open(args.female_bulks, "r")
     for line_idx, line in enumerate(in1):
-        cols = line.replace('\n', '').split('\t') 
+        cols = line.replace('\n', '').split('\t')
     # sample    bulk    vcf_pos
     # 100_m_S346.bam    1    10
         if line_idx>0:
@@ -98,14 +97,14 @@ if __name__ == '__main__':
 
     changedist=[[0,0] for j in range(51)]
     ctx=[0,0]
-    src  =open(infile, "r") # 
+    src  =open(infile, "r")
     for line_idx, line in enumerate(src):
-        cols = line.replace('\n', '').split('\t') 
+        cols = line.replace('\n', '').split('\t')
         if cols[0]=="#CHROM":
             pass
         elif cols[0]==args.chrom:
     # chr2L    10000016    .    C    A    999    .    DP=12589;VDB=0.714727;SGB=1128.3;RPB=0.879548;MQB=0.998021;MQSB=0.98709;BQB=0.514285;MQ0F=0.00111208;ICB=2.28618e-08;HOB=0.116428;AC=775;AN=1296;DP4=2249,421,4055,647;MQ=59    GT:PL:AD    1/1:255,51,0:0,17    1/1:235,18,0:0,6
-            total_male_depth=0    
+            total_male_depth=0
             for letter in vcflines:
                 data[letter]=[0,0,0,0]
                 for j in vcflines[letter]:
@@ -129,7 +128,7 @@ if __name__ == '__main__':
                             data[letter][0]+=int(vv[2].split(",")[0])
                             data[letter][1]+=int(vv[2].split(",")[1])
                     m = data[letter][0]+data[letter][1]
-                    px = float(data[letter][0])/float(m)                  
+                    px = float(data[letter][0])/float(m)
                     z = 2.0*asin(sqrt(px))
                     data[letter][2]=m
                     data[letter][3]=z

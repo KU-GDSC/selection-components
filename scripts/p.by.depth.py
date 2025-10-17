@@ -12,8 +12,6 @@ v2:: Work on z-scale, treat male bulks with null var
 """
 
 
-import sys
-from math import exp,log,sin,asin,sqrt
 import argparse
 
 if __name__ == '__main__':
@@ -54,9 +52,9 @@ if __name__ == '__main__':
 
     vcflines={}
     Mdata={}
-    in1  =open(args.males_key, "r") # 
+    in1  =open(args.males_key, "r")
     for line_idx, line in enumerate(in1):
-        cols = line.replace('\n', '').split('\t') 
+        cols = line.replace('\n', '').split('\t')
     # 694    maleA1_S656    A
         try:
             vcflines[cols[2]].append(int(cols[0]))
@@ -70,7 +68,7 @@ if __name__ == '__main__':
     matfams={}
     in1 =open(args.sample_key,"r")
     for line_idx, line in enumerate(in1):
-        cols = line.replace('\n', '').split('\t') 
+        cols = line.replace('\n', '').split('\t')
     # vcf_j    sample    FamNo    type
     # 530    6_c_S111    6    c
     # 531    6_m_S305    6    m
@@ -140,13 +138,13 @@ if __name__ == '__main__':
 
                     if GT != "./." and len(pl1.split(","))==3 and (Rcc+Acc)>0:
                         gl = [int(pl1.split(",")[0]),int(pl1.split(",")[1]),int(pl1.split(",")[2])]
-                        if min(gl)==0:    
+                        if min(gl)==0:
 
                             cx=Rcc+Acc
                             if cx>99:
                                 cx=99
                             RAfems[0]+=Rcc
-                            RAfems[1]+=Acc        
+                            RAfems[1]+=Acc
                             if Rcc>0 and Acc==0:
                                 gl=(1.0)
                                 MommyHet[cx].append(0.0)
@@ -205,4 +203,3 @@ if __name__ == '__main__':
         if len(MommyHet[j])>0:
             het = sum(MommyHet[j])/float(len(MommyHet[j]))
         print (j, len(MommyHet[j]), het)
-

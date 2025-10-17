@@ -19,10 +19,8 @@ v2: Include maternal genotype in classification
 """
 
 
-import sys
 import argparse
 import numpy as np
-from math import exp,log,sin,asin,sqrt
 from scipy.stats import binom
 
 
@@ -71,7 +69,7 @@ if __name__ == '__main__':
     famstats={}
     in1 =open(args.sample_key,"r")
     for line_idx, line in enumerate(in1):
-        cols = line.replace('\n', '').split('\t') 
+        cols = line.replace('\n', '').split('\t')
     # vcf_j    sample    FamNo    type
     # 530    6_c_S111    6    c
     # 531    6_m_S305    6    m
@@ -90,7 +88,7 @@ if __name__ == '__main__':
                     matfams[int(cols[2])][1]=int(cols[0])
     in1.close()
 
-    inx=open(args.in_vcf, "r") # 
+    inx=open(args.in_vcf, "r")
     for line_idx, line in enumerate(inx):
     # chr2L    10000016    .    C    A    999    .    DP=12589;VDB=0.714727;SGB=1128.3;RPB=0.879548;MQB=0.998021;MQSB=0.98709;BQB=0.514285;MQ0F=0.00111208;ICB=2.28618e-08;HOB=0.116428;AC=775;AN=1296;DP4=2249,421,4055,647;MQ=59    GT:PL:AD    1/1:255,51,0:0,17    1/1:235,18,0:0,6
         cols = line.replace('\n', '').split('\t')
@@ -99,7 +97,7 @@ if __name__ == '__main__':
         for famno in matfams:
             j=matfams[famno][0] # mom
             if j>=0:
-                GT=cols[ j ].split(":")[0] 
+                GT=cols[ j ].split(":")[0]
                 if GT=="0/0":
                     matr.append(1.0)
                 elif GT=="0/1":
@@ -107,7 +105,7 @@ if __name__ == '__main__':
                 elif GT=="1/1":
                     matr.append(0.0)
         pRmoms=np.average(matr)
-        snpstats=[0,0]            
+        snpstats=[0,0]
         for famno in matfams:
             j=matfams[famno][0] # mom
             MomG="unclear"
@@ -115,22 +113,22 @@ if __name__ == '__main__':
                 GT=cols[ j ].split(":")[0] # 1/1:101,14,0:1,12 but also really weird shit:: 1/1:0,9,0:26,25    0/0:0,5,5:3,1
                 pl1=cols[ j ].split(":")[1]
                 ad1=cols[ j ].split(":")[2]
-                
+
                 if len(pl1.split(","))==3:
-                    fred = [float(pl1.split(",")[0]),float(pl1.split(",")[1]),float(pl1.split(",")[2])]   
+                    fred = [float(pl1.split(",")[0]),float(pl1.split(",")[1]),float(pl1.split(",")[2])]
                     gl = [ 10.0**(-0.1*fred[0]),10.0**(-0.1*fred[1]),10.0**(-0.1*fred[2]) ]
                     rx = pRmoms*pRmoms*gl[0]+2*(1-pRmoms)*pRmoms*gl[1]+(1-pRmoms)*(1-pRmoms)*gl[2]
                     pp = [ pRmoms*pRmoms*gl[0]/rx, 2*(1-pRmoms)*pRmoms*gl[1]/rx, (1-pRmoms)*(1-pRmoms)*gl[2]/rx ]
-                    
+
                     if   pp[0]>=PostProb_threshold:
-                        MomG="RR"                    
+                        MomG="RR"
                     elif pp[1]>=PostProb_threshold:
-                        MomG="RA"   
+                        MomG="RA"
                     elif pp[2]>=PostProb_threshold:
-                        MomG="AA"  
-                        
-            j=matfams[famno][1] # offspring pool   
-            if j>=0:                 
+                        MomG="AA"
+
+            j=matfams[famno][1] # offspring pool
+            if j>=0:
                 vv=cols[j].split(":") # 0/0:0,15,151:5,0
                 if len(vv) == 3 and vv[0] != './.':
                     R=int(vv[2].split(",")[0])
@@ -156,11 +154,11 @@ if __name__ == '__main__':
                         if minor_allele_prob<=Offspring_minor_threshold:
                             famstats[famno][1]+=1
                             snpstats[1]+=1
-                        
+
         out2.write( cols[0]+'\t'+cols[1]+'\t'+str(snpstats[0])+'\t'+str(snpstats[1])+'\n' )
     inx.close()
 
-                            
+
     out1.write('Depth\tRef\tUnclear_count\tMomRR_count\tMomRA_count\tMomAA_count\n')
     for dp in range(1,22):
         for k in range(0,min(dp+1,21)):
@@ -168,7 +166,7 @@ if __name__ == '__main__':
 
     for famno in matfams:
         out3.write( str(famno)+'\t'+str(famstats[famno][0])+'\t'+str(famstats[famno][1])+'\n'  )
-        
+
     out1.close()
     out2.close()
     out3.close()

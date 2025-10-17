@@ -8,7 +8,6 @@ This program calculates the total sequence depth for (a) male pools and (b) fema
 """
 
 
-import sys
 import argparse
 
 if __name__ == '__main__':
@@ -28,15 +27,17 @@ if __name__ == '__main__':
 
     if args.out_file is None:
         out_file = "depth_dist_"+args.in_vcf
+    else:
+        out_file = args.out_file
 
-    src  =open(args.in_vcf, "r") # 
-    out1 =open(out_file, "w") 
+    src  =open(args.in_vcf, "r") 
+    out1 =open(out_file, "w")
 
     info={}
     Moms={}
     in1 =open(args.sample_key,"r")
     for line_idx, line in enumerate(in1):
-        cols = line.replace('\n', '').split('\t') 
+        cols = line.replace('\n', '').split('\t')
     # vcf_pos    sample    FamNo    type
     # 530    6_c_S111    6    c
     # 531    6_m_S305    6    m
@@ -49,7 +50,7 @@ if __name__ == '__main__':
     depths=[[],[],[],[]]
 
     for line_idx, line in enumerate(src):
-        cols = line.replace('\n', '').split('\t') 
+        cols = line.replace('\n', '').split('\t')
         if cols[0]=="#CHROM":
             pass # out1.write(line)
         else:
@@ -61,10 +62,10 @@ if __name__ == '__main__':
                     Rcc=int(vv[2].split(",")[0])
                     Acc=int(vv[2].split(",")[1])
                     cdx+=(Rcc+Acc)
-            if cols[0]=="chr2L" or cols[0]=="chr3L" or cols[0]=="chr2R" or cols[0]=="chr3R": 
+            if cols[0]=="chr2L" or cols[0]=="chr3L" or cols[0]=="chr2R" or cols[0]=="chr3R":
                 depths[0].append(cdx)
             elif cols[0]=="chrX":
-                            depths[1].append(cdx)
+                depths[1].append(cdx)
 
             cdx = 0
             for j in Moms:
@@ -73,7 +74,7 @@ if __name__ == '__main__':
                     Rcc=int(vv[2].split(",")[0])
                     Acc=int(vv[2].split(",")[1])
                     cdx+=(Rcc+Acc)
-            if cols[0]=="chr2L" or cols[0]=="chr3L" or cols[0]=="chr2R" or cols[0]=="chr3R": 
+            if cols[0]=="chr2L" or cols[0]=="chr3L" or cols[0]=="chr2R" or cols[0]=="chr3R":
                 depths[2].append(cdx)
             elif cols[0]=="chrX":
                 depths[3].append(cdx)
@@ -98,4 +99,3 @@ if __name__ == '__main__':
         if nx[k]>0:
             out1.write('\t'+str(depths[k][nx[k]-1]))
     out1.write('\n')
-

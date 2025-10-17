@@ -14,11 +14,10 @@ First, we exclude SNPs if p[female] is too difference in pooled estimate versus 
 """
 
 
-import sys
-from scipy import optimize
 from math import exp,log,sin,asin,sqrt
-from scipy.stats import chi2
 import argparse
+from scipy import optimize
+from scipy.stats import chi2
 
 
 if __name__ == '__main__':
@@ -77,7 +76,7 @@ if __name__ == '__main__':
 
     out2=open(out_prefix+".MF3.txt","w")
 
-    def calc_v0p(e_rates): # parameters: 
+    def calc_v0p(e_rates): # parameters:
         def scipy_ln_like0(x):
             return -LLp(x,0)
 
@@ -87,7 +86,7 @@ if __name__ == '__main__':
         solution.append(-val)
         return solution
 
-    def calc_v1p(e_rates): # parameters: 
+    def calc_v1p(e_rates): # parameters:
         def scipy_ln_like0(x):
             return -LLp(x,1)
 
@@ -101,7 +100,7 @@ if __name__ == '__main__':
 
         if model==0:
             zx = x[0]
-            zf = x[0]      # ref allele frequency female    
+            zf = x[0]      # ref allele frequency female
         elif model==1:
             zx = x[0]
             zf = x[1]
@@ -113,7 +112,7 @@ if __name__ == '__main__':
         # print "heynowLL ",x, llx
         return llx
 
-    def calc_v0(e_rates): # parameters: 
+    def calc_v0(e_rates): # parameters:
         def scipy_ln_like0(x):
             return -LL(x,0)
 
@@ -124,7 +123,7 @@ if __name__ == '__main__':
         #zbob=ln_like0(parents,famStr,RRL,RAL,AAL,FLnum,1, list(best),matplant)
         return solution
 
-    def calc_v1(e_rates): # parameters: 
+    def calc_v1(e_rates): # parameters:
         def scipy_ln_like0(x):
             return -LL(x,1)
 
@@ -139,10 +138,10 @@ if __name__ == '__main__':
 
         if model==0:
             zx = x[0]
-            qf = sin(x[0]/2.0)**2.0      # ref allele frequency female    
+            qf = sin(x[0]/2.0)**2.0      # ref allele frequency female
         elif model==1:
             zx = x[0]    # ref allele frequency male (transformed)
-            qf = sin(x[1]/2.0)**2.0     # ref allele frequency female    
+            qf = sin(x[1]/2.0)**2.0     # ref allele frequency female
 
         # male pool
         llx= ( -0.5*(data["Male"][0][0]-zx)**2.0 ) / (data["Male"][0][1]**2.0)
@@ -161,7 +160,7 @@ if __name__ == '__main__':
                 else:
                     mprobs=[ GError,1.0,GError ]
 
-            prob= qf*qf*mprobs[0] + 2*qf*(1-qf)*mprobs[1] + (1-qf)*(1-qf)*mprobs[2] 
+            prob= qf*qf*mprobs[0] + 2*qf*(1-qf)*mprobs[1] + (1-qf)*(1-qf)*mprobs[2]
 
             if prob>lprob:
                 llx+=log(prob)
@@ -175,17 +174,17 @@ if __name__ == '__main__':
 
     ################ MAIN
     nv={}
-    in1  =open(args.chrom+".nullvar.txt", "r") # 
+    in1  =open(args.chrom+".nullvar.txt", "r")
     for line_idx, line in enumerate(in1):
-        cols = line.replace('\n', '').split('\t') 
+        cols = line.replace('\n', '').split('\t')
     # AB    0.00527167213058
     # CD    0.00342998086376
         nv[cols[0]]=float(cols[1])
     in1.close()
 
-    in1  =open(args.chrom+".nullfem.txt", "r") # 
+    in1  =open(args.chrom+".nullfem.txt", "r")
     for line_idx, line in enumerate(in1):
-        cols = line.replace('\n', '').split('\t') 
+        cols = line.replace('\n', '').split('\t')
     # 12    0.00880359842805
         nv[cols[0]]=float(cols[1])
     in1.close()
@@ -193,9 +192,9 @@ if __name__ == '__main__':
 
     vcflines={}
     Mdata={}
-    in1  =open(args.males_key, "r") # 
+    in1  =open(args.males_key, "r")
     for line_idx, line in enumerate(in1):
-        cols = line.replace('\n', '').split('\t') 
+        cols = line.replace('\n', '').split('\t')
     # 694    maleA1_S656    A
         try:
             vcflines[cols[2]].append(int(cols[0]))
@@ -206,9 +205,9 @@ if __name__ == '__main__':
 
 
     fembulk={}
-    in1  =open(args.female_bulks, "r") # 
+    in1  =open(args.female_bulks, "r")
     for line_idx, line in enumerate(in1):
-        cols = line.replace('\n', '').split('\t') 
+        cols = line.replace('\n', '').split('\t')
     # sample    bulk    vcf_pos
     # 100_m_S346.bam    1    10
         if line_idx>0:
@@ -220,7 +219,7 @@ if __name__ == '__main__':
     matfams={}
     in1 =open(args.sample_key,"r")
     for line_idx, line in enumerate(in1):
-        cols = line.replace('\n', '').split('\t') 
+        cols = line.replace('\n', '').split('\t')
     # vcf_j    sample    FamNo    type
     # 530    6_c_S111    6    c
     # 531    6_m_S305    6    m
@@ -243,7 +242,7 @@ if __name__ == '__main__':
 
     data={}
 
-    inx=open(args.in_vcf, "r") # 
+    inx=open(args.in_vcf, "r")
     for line_idx, line in enumerate(inx):
     # chr2L    10000016    .    C    A    999    .    DP=12589;VDB=0.714727;SGB=1128.3;RPB=0.879548;MQB=0.998021;MQSB=0.98709;BQB=0.514285;MQ0F=0.00111208;ICB=2.28618e-08;HOB=0.116428;AC=775;AN=1296;DP4=2249,421,4055,647;MQ=59    GT:PL:AD    1/1:255,51,0:0,17    1/1:235,18,0:0,6
         cols = line.replace('\n', '').split('\t')
@@ -258,8 +257,8 @@ if __name__ == '__main__':
                     Mdata[letter][1]+=int(vv[2].split(",")[1])
             m = Mdata[letter][0]+Mdata[letter][1]
             maledepth+=m
-            px = float(Mdata[letter][0])/float(m)    
-            listmpool.append(px)              
+            px = float(Mdata[letter][0])/float(m)
+            listmpool.append(px)
             z = 2.0*asin(sqrt(px))
             Mdata[letter][2]=m
             Mdata[letter][3]=z
@@ -305,7 +304,7 @@ if __name__ == '__main__':
 
                     if GT != "./." and len(pl1.split(","))==3 and (Rcc+Acc)>0:
                         gl = [int(pl1.split(",")[0]),int(pl1.split(",")[1]),int(pl1.split(",")[2])]
-                        if min(gl)==0:    
+                        if min(gl)==0:
                             data["fams"][z][0]= [Rcc,Acc]
                             data["FemBulk"][ fembulk[j] ][0]+=Rcc
                             data["FemBulk"][ fembulk[j] ][1]+=Acc
@@ -313,10 +312,10 @@ if __name__ == '__main__':
             p_mat_raw = float(data["FemBulk"]["2"][0]+data["FemBulk"]["1"][0])/float(data["FemBulk"]["2"][0]+data["FemBulk"]["1"][0]+data["FemBulk"]["2"][1]+data["FemBulk"]["1"][1])
 
             m1 = data["FemBulk"]["2"][0]+data["FemBulk"]["2"][1]
-            px = float(data["FemBulk"]["2"][0])/float(m1)    
+            px = float(data["FemBulk"]["2"][0])/float(m1)
             z1 = 2.0*asin(sqrt(px))
             m2 = data["FemBulk"]["1"][0]+data["FemBulk"]["1"][1]
-            px = float(data["FemBulk"]["1"][0])/float(m2)    
+            px = float(data["FemBulk"]["1"][0])/float(m2)
             z2 = 2.0*asin(sqrt(px))
             zbar=(z1+z2)/2.0
             SE = sqrt( (nv["12"] + 1.0/float(m1) + 1.0/float(m2))/4.0 )
@@ -341,7 +340,5 @@ if __name__ == '__main__':
             lrt1=2.0*(alt[2]-null[1])
             pvalue = 1.0-chi2.cdf(lrt1, 1)
             out2.write('\t'+str( sin(alt[0]/2.0)**2.0 )+'\t'+str( sin(alt[1]/2.0)**2.0 )+'\t'+str(alt[2])+'\t'+str(lrt1)+'\t'+str(pvalue)+'\n')
-            if line_idx % 100 == 0:    
+            if line_idx % 100 == 0:
                 print( cols[0]+'\t'+cols[1]+'\t'+str( sin(alt[0]/2.0)**2.0 )+'\t'+str( sin(alt[1]/2.0)**2.0 )+'\t'+str(alt[2])+'\t'+str(lrt1)+'\t'+str(pvalue) )
-
-
